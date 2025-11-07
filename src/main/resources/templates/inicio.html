@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/header :: head}"></head>
+<body>
+
+<header th:replace="~{layout/header :: header}"></header>
+
+<div class="container-fluid px-4 py-4">
+    <h4 class="mb-4" th:text="${titulo}">Inicio</h4>
+    
+    <div class="bg-white p-4 mb-4" style="border: 1px solid #dee2e6;">
+        <h5 class="text-success mb-3">Bienvenido al Sistema de Gestión con Spring Boot</h5>
+        <p>Sistema de gestión de cursos implementado con Spring Boot y tecnologías modernas.</p>
+        
+        <h6 class="mt-4 mb-3">Características del sistema:</h6>
+        <div class="row">
+            <div class="col-md-6">
+                <ul>
+                    <li>CRUD completo de cursos</li>
+                    <li>Programación Orientada a Aspectos (AOP)</li>
+                    <li>Auditoría automática de operaciones</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul>
+                    <li>Generación de reportes PDF</li>
+                    <li>Exportación a Excel</li>
+                    <li>Base de datos H2 en memoria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a th:href="@{/cursos/listar}" class="btn btn-crear me-2">Ver Cursos</a>
+            <a th:href="@{/cursos/form}" class="btn btn-crear me-2">Crear Curso</a>
+            <a href="http://localhost:8080/h2-console/" target="_blank" class="btn btn-outline-secondary">Consola H2</a>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="bg-white p-3 text-center" style="border: 1px solid #dee2e6;">
+                <h6 class="text-primary">Gestión de Cursos</h6>
+                <p class="mb-3">Administra el catálogo de cursos</p>
+                <a th:href="@{/cursos/listar}" class="btn btn-crear btn-sm">Administrar</a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="bg-white p-3 text-center" style="border: 1px solid #dee2e6;">
+                <h6 class="text-secondary">Gestión de Docentes</h6>
+                <p class="mb-3">Administra información de docentes</p>
+                <a href="#" class="btn btn-outline-secondary btn-sm">Próximamente</a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="bg-white p-3 text-center" style="border: 1px solid #dee2e6;">
+                <h6 class="text-secondary">Gestión de Alumnos</h6>
+                <p class="mb-3">Gestiona registro de estudiantes</p>
+                <a href="#" class="btn btn-outline-secondary btn-sm">Próximamente</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout/header :: scripts}"></div>
+
+</body>
+</html>

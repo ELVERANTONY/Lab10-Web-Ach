@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/header :: head}"></head>
+<body>
+
+<header th:replace="~{layout/header :: header}"></header>
+
+<div class="container-fluid px-4 py-4">
+    <h4 class="mb-3">Listado de Cursos</h4>
+    
+    <!-- Mensajes de éxito/error -->
+    <div th:if="${success != null}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong th:text="${success}"></strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    
+    <div th:if="${error != null}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong th:text="${error}"></strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    
+    <!-- Botones superiores -->
+    <div class="mb-3">
+        <a th:href="@{/cursos/form}" class="btn btn-crear me-2">crear curso</a>
+        <a th:href="@{/cursos/listar-pdf}" class="btn btn-pdf me-1" target="_blank">PDF</a>
+        <a th:href="@{/cursos/listar-excel}" class="btn btn-excel">XLS</a>
+    </div>
+    
+    <!-- Tabla de cursos -->
+    <table class="table tabla-cursos">
+        <thead>
+            <tr>
+                <th style="width: 15%;">CÓDIGO</th>
+                <th style="width: 45%;">NOMBRES</th>
+                <th style="width: 15%;">CRÉDITOS</th>
+                <th style="width: 25%;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="curso: ${cursos}">
+                <td th:text="${curso.id}"></td>
+                <td th:text="${curso.nombre}"></td>
+                <td th:text="${curso.creditos}"></td>
+                <td>
+                    <a th:href="@{/cursos/form/} + ${curso.id}" class="btn btn-editar me-1">editar</a>
+                    <a th:href="@{/cursos/eliminar/} + ${curso.id}" 
+                       class="btn btn-eliminar"
+                       onclick="return confirm('¿Está seguro que desea eliminar este curso?');">eliminar</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(cursos)}">
+                <td colspan="4" class="text-center text-muted py-3">
+                    No hay cursos registrados
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="~{layout/header :: scripts}"></div>
+
+</body>
+</html>

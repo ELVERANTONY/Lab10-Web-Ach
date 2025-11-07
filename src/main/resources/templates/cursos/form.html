@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/header :: head}"></head>
+<body>
+
+<header th:replace="~{layout/header :: header}"></header>
+
+<div class="container-fluid px-4 py-4">
+    <h4 class="mb-4">Cursos</h4>
+    
+    <div class="bg-white p-4" style="border: 1px solid #dee2e6; max-width: 500px;">
+        <form th:action="@{/cursos/form}" th:object="${curso}" method="post">
+            
+            <!-- Mostrar errores de validación -->
+            <div th:object="${curso}" th:remove="tag">
+                <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger alert-sm">
+                    <ul class="mb-0">
+                        <li th:each="err: ${#fields.errors('*')}" th:text="${err}"></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Campo oculto para el ID -->
+            <input type="hidden" th:field="*{id}"/>
+            
+            <!-- Campo Nombre -->
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" 
+                       th:field="*{nombre}" 
+                       class="form-control" 
+                       th:errorclass="'form-control is-invalid'"
+                       id="nombre"
+                       placeholder="demo"/>
+            </div>
+            
+            <!-- Campo Créditos -->
+            <div class="mb-3">
+                <label for="creditos" class="form-label">Créditos</label>
+                <input type="number" 
+                       th:field="*{creditos}" 
+                       class="form-control" 
+                       th:errorclass="'form-control is-invalid'"
+                       id="creditos"
+                       min="0"
+                       max="5"
+                       placeholder="2"/>
+            </div>
+            
+            <!-- Botón -->
+            <button type="submit" class="btn btn-primary">
+                <span th:if="${curso.id == 0}">Crear Curso</span>
+                <span th:if="${curso.id != 0}">Actualizar Curso</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{layout/header :: scripts}"></div>
+
+</body>
+</html>
